@@ -1,7 +1,7 @@
 /// <reference types="vite-plugin-pages/client-react" />
 import type { RouteObject } from 'react-router';
 import clsx from 'clsx';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { HashRouter as Router, useRoutes } from 'react-router-dom';
 import routes from '~react-pages';
 
@@ -41,19 +41,38 @@ export function MainRoute() {
   );
 }
 
+const toHash = (p?: string) => `#/${p === '/' || p === '' ? '' : p}`;
+
 export function PageRouteNavImp({ pages }: { pages: RouteObject[] }) {
+  // Start empty so SSR output matches the first client render (no hydration mismatch)
+  const [hash, setHash] = useState('');
+
+  useEffect(() => {
+    const read = () => setHash(window.location.hash || '#/');
+    read(); // read the current hash on mount
+    window.addEventListener('hashchange', read);
+    return () => window.removeEventListener('hashchange', read);
+  }, []);
   return (
     <ul className="flex gap-2">
-      {pages.map((i) => (
-        <li key={i.path}>
-          <a
-            href={`#/${i.path === '/' ? '' : i.path}`}
-            className="link uppercase inline-block bolder"
-          >
-            {i.path === '/' ? 'HOME' : i.path?.toUpperCase()}
-          </a>
-        </li>
-      ))}
+      {pages.map((i) => {
+        const href = toHash(i.path);
+        const isActive = hash === href;
+        return (
+          <li key={i.path}>
+            <a
+              href={`#/${i.path === '/' ? '' : i.path}`}
+              aria-current={isActive ? 'page' : undefined}
+              className={clsx(
+                'link uppercase inline-block bolder',
+                isActive ? 'text-red-500' : '',
+              )}
+            >
+              {i.path === '/' ? 'HOME' : i.path?.toUpperCase()}
+            </a>
+          </li>
+        );
+      })}
     </ul>
   );
 }
