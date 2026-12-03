@@ -1,6 +1,5 @@
 import type { MarkdownComponents } from '@tanstack/markdown/react';
 import { Markdown } from '@tanstack/markdown/react';
-import PortfolioMd from './portfolio.md?raw';
 
 const components = {
   h1(i) {
@@ -9,15 +8,10 @@ const components = {
   },
 } satisfies MarkdownComponents;
 
-export function Article({ source }: { source: string }) {
+export function MarkdownArticle({ source }: { source: string }) {
   return (
     <article>
       <Markdown components={components}>{source}</Markdown>
     </article>
   );
-}
-
-export function MarkdownArticleContainer() {
-  const html = PortfolioMd;
-  return <Article source={html} />;
 }
