@@ -1,5 +1,5 @@
-import type { RouteObject } from 'react-router';
 /// <reference types="vite-plugin-pages/client-react" />
+import type { RouteObject } from 'react-router';
 import clsx from 'clsx';
 import React from 'react';
 import { HashRouter as Router, useRoutes } from 'react-router-dom';
@@ -58,7 +58,11 @@ export function PageRouteNavImp({ pages }: { pages: RouteObject[] }) {
   );
 }
 
-export function PageRouteNav() {
+export function PageRouteNav({ className }: { className?: string }) {
   const pages = routes.filter((i) => i.path !== 'rss.xml');
-  return <PageRouteNavImp pages={pages} />;
+  return (
+    <nav className={className}>
+      <PageRouteNavImp pages={pages} />
+    </nav>
+  );
 }

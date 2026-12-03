@@ -2,6 +2,7 @@ import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 // import { definePreview } from '@storybook-astro/framework';
 import { definePreview } from '@storybook/react-vite';
+import { withQueryClient } from './decorators.tsx';
 import '../src/styles/global.css';
 
 export default definePreview({
@@ -14,4 +15,12 @@ export default definePreview({
       },
     },
   },
+
+  decorators: [
+    // A fresh QueryClient per story. Stories of presentational components do not
+    // need one, but a component that fetches would otherwise inherit whatever
+    // the previous story cached.
+    (Story) => withQueryClient(Story),
+    // withViewport({ className: 'bg-green/2' }),
+  ],
 });

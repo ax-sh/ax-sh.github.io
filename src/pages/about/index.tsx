@@ -1,3 +1,3 @@
 export default function AboutPage() {
-  return <section>about</section>;
+  return <section>ABOUT</section>;
 }

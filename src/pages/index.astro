@@ -1,9 +1,8 @@
 ---
+import { App } from '../app';
 import BaseHead from '../components/BaseHead.astro';
-import { DevBanner } from '../components/dev-banner.tsx';
-import { MainRoute, PageRouteNav } from '../components/main-route';
 
-import { HeroSection } from '../components/sections/hero';
+import { DevBanner } from '../components/dev-banner.tsx';
 import { IS_DEV_MODE, SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
 ---
 
@@ -13,13 +12,6 @@ import { IS_DEV_MODE, SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
   </head>
   <body>
     {IS_DEV_MODE && <DevBanner />}
-
-    <main class="min-h-screen overflow-hidden box-border">
-      <HeroSection client:only="react" />
-      <hr />
-      <h1 class:list="prose table-header-group">Astro</h1>
-      <PageRouteNav client:only="react" />
-      <MainRoute client:only="react" />
-    </main>
+    <App client:only="react" />
   </body>
 </html>

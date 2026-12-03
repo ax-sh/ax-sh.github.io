@@ -1,3 +1,3 @@
-export default function () {
-  return <section>home</section>;
+export default function HomePage() {
+  return <section>HOME</section>;
 }

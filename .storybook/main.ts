@@ -18,7 +18,7 @@ export default defineMain({
     disableTelemetry: true,
     enableCrashReports: false,
   },
-  async viteFinal(config, { configType }) {
+  async viteFinal(config) {
     return {
       ...config,
       // Serves the Service Worker the preview's runtime registers. Appended,
