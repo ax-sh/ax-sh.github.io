@@ -1,0 +1,46 @@
+import antfu from '@antfu/eslint-config';
+import prettierConflicts from 'eslint-config-prettier';
+
+export default antfu(
+  {
+    lessOpinionated: true,
+    astro: true,
+    react: true,
+    typescript: true,
+    prettier: true,
+    gitignore: true,
+    // unocss: true,
+
+    /**
+     * `.eslintignore` is no longer supported in Flat config, use `ignores` instead
+     * The `ignores` option in the option (first argument) is specifically treated to always be global ignores
+     * And will **extend** the config's default ignores, not override them
+     * You can also pass a function to modify the default ignores
+     */
+    ignores: [
+      '**/fixtures',
+
+      'vitest.config.ts',
+      // ...globs
+    ],
+    rules: {
+      'style/semi': ['off', 'never'],
+      'style/indent': ['off', 'never'],
+      'style/no-tabs': ['off', 'never'],
+      'no-console': [
+        'warn',
+        {
+          allow: ['info', 'error', 'table'],
+        },
+      ],
+    },
+    formatters: {
+      type: true,
+      css: true,
+      html: true,
+      markdown: 'prettier',
+    },
+    isInEditor: false,
+  },
+  prettierConflicts,
+);

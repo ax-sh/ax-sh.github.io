@@ -28,6 +28,12 @@
   "devDependencies": {
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.1",
-    "vitest": "^5.1.2"
+    "vite-plugin-checker": "^1.1.0",
+    "vitest": "^5.1.2",
+    "eslint": "^10.13.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-astro": "^3.2.1",
+    "eslint-plugin-format": "^2.0.1",
+    "eslint-plugin-react-refresh": "^0.5.7"
   }
 }
