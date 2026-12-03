@@ -1,5 +1,16 @@
 @import 'tailwindcss';
-@config "../../tailwind.config.ts";
+@plugin "@tailwindcss/typography";
+@plugin "@tailwindcss/forms";
+
+/* Define Radix state variants */
+@custom-variant state-open (&[data-state="open"]);
+@custom-variant state-closed (&[data-state="closed"]);
+@custom-variant state-checked (&[data-state="checked"]);
+@custom-variant state-unchecked (&[data-state="unchecked"]);
+@custom-variant state-active (&[data-state="active"]);
+/* ... add others as needed */
+
+
 
 body {
   color: #fff;
@@ -82,7 +93,7 @@ body {
 
 /* width */
 ::-webkit-scrollbar {
-  width: 0.6rem;
+  width: 0.3rem;
 }
 
 /* Track */

@@ -1,3 +1,4 @@
+import process from 'node:process';
 import { $, ExecaError } from 'execa';
 
 async function main() {

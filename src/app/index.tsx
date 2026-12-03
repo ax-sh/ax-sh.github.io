@@ -6,9 +6,11 @@ export function App() {
   return (
     <AppProvider>
       <HeroSection />
-      <main className="min-h-screen overflow-hidden box-border">
+      <main className="min-h-screen overflow-hidden">
         <hr />
-        <h1 className="prose table-header-group">Astro</h1>
+        <article className="prose prose-xl prose-h1:text-5xl prose-h1:font-extrabold">
+          <h1>Astro</h1>
+        </article>
         <PageRouteNav className="grid place-items-center" />
         <MainRoute />
       </main>
