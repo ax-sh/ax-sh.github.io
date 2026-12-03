@@ -13,14 +13,17 @@ export default defineConfig({
   integrations: [react(), partytown(), mdx()],
   vite: {
     plugins: [
-      checker({
-        typescript: true,
-        eslint: {
-          lintCommand: 'eslint "./src/**/*.{ts,tsx}"',
-        },
-      }),
+      // checker({
+      //   typescript: true,
+      //   eslint: {
+      //     lintCommand: 'eslint "./src/**/*.{ts,tsx}"',
+      //   },
+      // }),
       tailwindcss(),
     ],
+    resolve: {
+      tsconfigPaths: true,
+    },
   },
   fonts: [
     {

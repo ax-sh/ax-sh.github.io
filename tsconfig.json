@@ -1,9 +1,21 @@
+//{
+//  "extends": "astro/tsconfigs/strict",
+//  "compilerOptions": {
+//    "jsx": "react-jsx",
+//    "jsxImportSource": "react",
+//    "types": ["vitest/globals"]
+//  },
+//  "include": [".astro/types.d.ts", "**/*"],
+//  "exclude": ["dist"]
+//}
+
 {
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react",
-    "types": ["vitest/globals"]
+    "types": ["vitest/globals"],
+    "strictNullChecks": true
   },
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist"]
