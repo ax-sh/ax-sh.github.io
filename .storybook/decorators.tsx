@@ -48,7 +48,7 @@ export interface QueryDecoratorOptions {
  * hook call". Returning an element and letting the hook live here is the only
  * correct shape.
  */
-// oxlint-disable-next-line react/only-export-components
+// eslint-disable-next-line react-refresh/only-export-components
 function QueryClientBoundary({
   client,
   children,

@@ -1,7 +1,6 @@
 'use client';
 
 import { useDataQuery } from '../../../hooks/use-data-query.ts';
-// import { useDataQuery } from "@/hooks/use-data-query";
 import { PlaceholderSkeleton } from './placeholder-skeleton.tsx';
 
 interface BannerSectionProps {
@@ -10,8 +9,8 @@ interface BannerSectionProps {
 export function BannerSection({
   className = 'prose prose-xl prose-stone text-white prose-headings:text-green-500',
 }: BannerSectionProps) {
-  const { data, isLoading } = useDataQuery();
-  if (isLoading)
+  const { data, isPending } = useDataQuery();
+  if (isPending)
     return (
       <div className={className}>
         <h1>
