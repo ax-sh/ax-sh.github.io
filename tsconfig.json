@@ -3,6 +3,7 @@
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist"],
   "compilerOptions": {
+    "types": ["vitest/globals"],
     "jsx": "react-jsx",
     "jsxImportSource": "react"
   }

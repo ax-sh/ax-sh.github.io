@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 
@@ -6,7 +7,6 @@ import partytown from '@astrojs/partytown';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import checker from 'vite-plugin-checker';
-
 // https://astro.build/config
 export default defineConfig({
   site: 'https://ax-sh.github.io',
