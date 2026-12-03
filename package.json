@@ -38,6 +38,12 @@
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.1",
     "vite-plugin-checker": "^1.1.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "@storybook-astro/framework": "latest",
+    "@storybook/addon-a11y": "11.0.1",
+    "@storybook/addon-docs": "11.0.1",
+    "@storybook/builder-vite": "11.0.1",
+    "@storybook/react-vite": "^11.0.1",
+    "storybook": "11.0.1"
   }
 }
