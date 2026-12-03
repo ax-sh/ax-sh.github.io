@@ -11,6 +11,18 @@ export default defineConfig({
   integrations: [react(), partytown(), mdx()],
 
   vite: {
-    plugins: [tailwindcss()]
-  }
+    plugins: [tailwindcss()],
+  },
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Inter',
+      cssVariable: '--font-inter',
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Lato',
+      cssVariable: '--font-lato',
+    },
+  ],
 });

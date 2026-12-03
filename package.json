@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "fmt": "prettier --write . && bun fmt"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
@@ -23,5 +24,10 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.1",
+    "vitest": "^5.1.2"
   }
 }
