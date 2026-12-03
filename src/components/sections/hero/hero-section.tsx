@@ -54,7 +54,7 @@ function HeroImageContainer({ children }: PropsWithChildren) {
   );
 }
 
-export default function HeroSection({ children }: PropsWithChildren) {
+export function HeroSectionContent({ children }: PropsWithChildren) {
   return (
     <HeroImageContainer>
       <section

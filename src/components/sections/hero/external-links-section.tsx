@@ -2,8 +2,7 @@
 
 import React from 'react';
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore
+declare module 'react-obfuscate';
 import Obfuscate from 'react-obfuscate';
 
 import {
@@ -43,7 +42,7 @@ export function GetIcon({ name }: { name: IconType | string }) {
     case 'Github':
       return <SiGithub {...props} />;
     case 'Email':
-      return <SiMaildotru {...props} />;
+      return <SiMaildotru title={'Email'} {...props} />;
     case 'Dev':
       return <SiDevdotto {...props} />;
     default:

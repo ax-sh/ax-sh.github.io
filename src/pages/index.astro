@@ -1,14 +1,10 @@
 ---
-import clsx from 'clsx';
 import BaseHead from '../components/BaseHead.astro';
 import { DevBanner } from '../components/dev-banner.tsx';
 import { MainRoute, PageRouteNav } from '../components/main-route';
 
-import { BannerSection } from '../components/sections/hero/banner-section.tsx';
-import HeroSection from '../components/sections/hero/hero-section.tsx';
+import { HeroSection } from '../components/sections/hero';
 import { IS_DEV_MODE, SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
-import { CTALinks } from '../components/sections/hero/cta-links';
-import { ExternalLinksSection } from '../components/sections/hero/external-links-section';
 ---
 
 <html lang="en">
@@ -19,22 +15,9 @@ import { ExternalLinksSection } from '../components/sections/hero/external-links
     {IS_DEV_MODE && <DevBanner />}
 
     <main class="min-h-screen overflow-hidden box-border">
-      <HeroSection>
-        <section
-          class={clsx(
-            'h-full w-full',
-            'box-border p-4 md:p-4',
-            'grid place-content-center prose',
-          )}
-        >
-          <BannerSection />
-
-          {/* <MainStacksSection /> */}
-          <ExternalLinksSection />
-          <CTALinks />
-        </section>
-      </HeroSection>
-      <h1>Astro</h1>
+      <HeroSection client:only="react" />
+      <hr />
+      <h1 class:list={'prose table-header-group'}>Astro</h1>
       <PageRouteNav client:only="react" />
       <MainRoute client:only="react" />
     </main>
