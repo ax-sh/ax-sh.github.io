@@ -2,12 +2,12 @@
 import clsx from 'clsx';
 import BaseHead from '../components/BaseHead.astro';
 import { DevBanner } from '../components/dev-banner.tsx';
-import { MainRoute } from '../components/main-route';
+import { MainRoute, PageRouteNav } from '../components/main-route';
 
-import { PageRouteNav } from '../components/page-route-nav';
 import { BannerSection } from '../components/sections/hero/banner-section.tsx';
 import HeroSection from '../components/sections/hero/hero-section.tsx';
 import { IS_DEV_MODE, SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
+import { CTALinks } from '../components/sections/hero/cta-links';
 ---
 
 <html lang="en">
@@ -30,7 +30,7 @@ import { IS_DEV_MODE, SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
 
           {/* <MainStacksSection /> */}
           {/* <ExternalLinksSection /> */}
-          {/* <CTALinks /> */}
+          <CTALinks />
         </section>
       </HeroSection>
       <h1>Astro</h1>

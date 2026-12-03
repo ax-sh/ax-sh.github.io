@@ -1,7 +1,9 @@
+/// <reference types="vite-plugin-pages/client-react" />
 import clsx from 'clsx';
 import React from 'react';
 import { HashRouter as Router, useRoutes } from 'react-router-dom';
 import routes from '~react-pages';
+import type { RouteObject } from 'react-router';
 
 export function Loader() {
   return <h5 className="animate-ping prose text-6xl">LOADING...</h5>;
@@ -37,4 +39,26 @@ export function MainRoute() {
       </Router>
     </React.StrictMode>
   );
+}
+
+export function PageRouteNavImp({ pages }: { pages: RouteObject[] }) {
+  return (
+    <ul className="flex gap-2">
+      {pages.map((i) => (
+        <li key={i.path}>
+          <a
+            href={`#/${i.path === '/' ? '' : i.path}`}
+            className="link uppercase inline-block bolder"
+          >
+            {i.path === '/' ? 'HOME' : i.path?.toUpperCase()}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function PageRouteNav() {
+  const pages = routes.filter((i) => i.path !== 'rss.xml');
+  return <PageRouteNavImp pages={pages} />;
 }

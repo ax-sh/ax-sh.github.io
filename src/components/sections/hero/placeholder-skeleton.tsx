@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 
 // WARNING: This is not a drop in replacement solution, and
-// it might not work for some edge cases. Test your code!
+// it might not work for some edge cases. fixme Test and improve code later!
 function pad(str: string, pad: number, custom = '_') {
   const prePad = Math.floor((pad - str.length) / 2) + str.length;
   return str.padStart(prePad, custom).padEnd(pad, custom);

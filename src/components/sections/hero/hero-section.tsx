@@ -1,8 +1,6 @@
+type ImageContainProps = ImgHTMLAttributes<HTMLImageElement> & { src: string };
 import type { ImgHTMLAttributes, PropsWithChildren } from 'react';
 import clsx from 'clsx';
-import { BannerSection } from './banner-section.tsx';
-
-type ImageContainProps = ImgHTMLAttributes<HTMLImageElement> & { src: string };
 
 export function ImageContain({ alt, className, ...props }: ImageContainProps) {
   return (
