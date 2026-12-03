@@ -1,6 +1,8 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
+import { DevBanner } from '../components/DevBanner.tsx';
+
+import { IS_DEV_MODE, SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
 ---
 
 <html lang="en">
@@ -8,6 +10,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
     <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
   </head>
   <body>
+    {IS_DEV_MODE && <DevBanner />}
     <h1>Astro</h1>
   </body>
 </html>

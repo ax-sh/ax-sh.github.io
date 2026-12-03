@@ -1,6 +1,6 @@
+import type { PropsWithChildren } from 'react';
 import preview from '../../.storybook/preview.tsx';
 import { MarkdownArticleContainer } from './markdown-article.tsx';
-import type { PropsWithChildren } from 'react';
 
 // import { Alert } from './Alert';
 

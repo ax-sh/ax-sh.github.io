@@ -1,11 +1,11 @@
+import mdx from '@astrojs/mdx';
+
+import partytown from '@astrojs/partytown';
+import react from '@astrojs/react';
+import tailwindcss from '@tailwindcss/vite';
 /// <reference types="vitest/config" />
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
-
-import react from '@astrojs/react';
-import partytown from '@astrojs/partytown';
-import tailwindcss from '@tailwindcss/vite';
-import mdx from '@astrojs/mdx';
 import checker from 'vite-plugin-checker';
 // https://astro.build/config
 export default defineConfig({

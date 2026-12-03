@@ -3,3 +3,5 @@
 
 export const SITE_TITLE = 'AX-SH';
 export const SITE_DESCRIPTION = 'Welcome to my website!';
+
+export const IS_DEV_MODE = import.meta.env.MODE === 'development';

@@ -1,6 +1,6 @@
 # Hello Time changes things
 
-# Release notes
+## Release notes
 
 - Small browser bundle
 - HTML, React, and Octane renderers
