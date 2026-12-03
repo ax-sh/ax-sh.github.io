@@ -1,13 +1,17 @@
-import type { ComponentProps, PropsWithChildren } from 'react';
-
+import type { ImgHTMLAttributes, PropsWithChildren } from 'react';
 import clsx from 'clsx';
+import { BannerSection } from './banner-section.tsx';
 
-export function ImageContain({ alt, ...props }: ComponentProps<'img'>) {
+type ImageContainProps = ImgHTMLAttributes<HTMLImageElement> & { src: string };
+
+export function ImageContain({ alt, className, ...props }: ImageContainProps) {
   return (
     <img
-      style={{ objectFit: 'contain', objectPosition: 'bottom' }}
       alt={alt}
-      // fill
+      className={clsx(
+        'absolute top-0 left-0 right-0 bottom-0 w-full h-full object-contain object-bottom',
+        className,
+      )}
       {...props}
     />
   );
@@ -29,12 +33,12 @@ export function HeroImage() {
   );
 }
 
-export default function HeroSection({ children }: PropsWithChildren) {
+function HeroImageContainer({ children }: PropsWithChildren) {
   return (
     <section
       className={clsx(
-        'flex min-h-screen',
-        'flex-col-reverse md:flex-row duration-150 max-w-screen overflow-hidden',
+        'HeroSection min-h-screen',
+        'flex flex-col-reverse md:flex-row duration-150 box-border overflow-hidden',
       )}
     >
       <div className={clsx('relative grow shrink-0 basis-1/2')}>
@@ -43,11 +47,27 @@ export default function HeroSection({ children }: PropsWithChildren) {
       <div
         className={clsx(
           'flex flex-col w-full self-stretch basis-1/2',
-          'md:grow duration-150 relative z-20',
+          'md:grow duration-150 relative z-20 box-border',
         )}
       >
         {children}
       </div>
     </section>
+  );
+}
+
+export default function HeroSection({ children }: PropsWithChildren) {
+  return (
+    <HeroImageContainer>
+      <section
+        className={clsx(
+          'h-full w-full',
+          'box-border p-4 md:p-4',
+          'grid place-content-center prose',
+        )}
+      >
+        {children}
+      </section>
+    </HeroImageContainer>
   );
 }

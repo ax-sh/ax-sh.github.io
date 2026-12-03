@@ -1,7 +1,7 @@
+import clsx from 'clsx';
 import React from 'react';
 import { HashRouter as Router, useRoutes } from 'react-router-dom';
 import routes from '~react-pages';
-import clsx from 'clsx';
 
 export function Loader() {
   return <h5 className="animate-ping prose text-6xl">LOADING...</h5>;

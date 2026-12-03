@@ -3,9 +3,9 @@
 // import { useDataQuery } from "@/hooks/use-data-query";
 import { PlaceholderSkeleton } from './placeholder-skeleton.tsx';
 
-type BannerSectionProps = {
+interface BannerSectionProps {
   className?: string;
-};
+}
 export function BannerSection({
   className = 'prose prose-xl prose-stone text-white prose-headings:text-green-500',
 }: BannerSectionProps) {

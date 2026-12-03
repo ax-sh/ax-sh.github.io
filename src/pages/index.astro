@@ -1,9 +1,12 @@
 ---
+import clsx from 'clsx';
 import BaseHead from '../components/BaseHead.astro';
-import { DevBanner } from '../components/DevBanner.tsx';
+import { DevBanner } from '../components/dev-banner.tsx';
 import { MainRoute } from '../components/main-route';
-import { PageRouteNav } from '../components/page-route-nav';
 
+import { PageRouteNav } from '../components/page-route-nav';
+import { BannerSection } from '../components/sections/hero/banner-section.tsx';
+import HeroSection from '../components/sections/hero/hero-section.tsx';
 import { IS_DEV_MODE, SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
 ---
 
@@ -13,9 +16,25 @@ import { IS_DEV_MODE, SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
   </head>
   <body>
     {IS_DEV_MODE && <DevBanner />}
-    <h1>Astro</h1>
-    <PageRouteNav client:only="react" />
-    <main>
+
+    <main class="min-h-screen overflow-hidden box-border">
+      <HeroSection>
+        <section
+          class={clsx(
+            'h-full w-full',
+            'box-border p-4 md:p-4',
+            'grid place-content-center prose',
+          )}
+        >
+          <BannerSection />
+
+          {/* <MainStacksSection /> */}
+          {/* <ExternalLinksSection /> */}
+          {/* <CTALinks /> */}
+        </section>
+      </HeroSection>
+      <h1>Astro</h1>
+      <PageRouteNav client:only="react" />
       <MainRoute client:only="react" />
     </main>
   </body>

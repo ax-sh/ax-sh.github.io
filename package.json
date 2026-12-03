@@ -23,8 +23,6 @@
     "pr:number": "gh pr view --json number --jq '.number' "
   },
   "dependencies": {
-    "react-router": "^8.5.3",
-    "react-router-dom": "^7.18.7",
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/partytown": "^2.1.9",
@@ -37,12 +35,14 @@
     "@types/react-dom": "^19.3.0",
     "astro": "^7.4.14",
     "happy-dom": "^21.0.4",
+    "katex": "^0.19.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-router": "^8.5.3",
+    "react-router-dom": "^7.18.7",
     "tailwindcss": "^4.3.5",
-    "zod": "^4.6.7",
     "tinypool": "^2.2.0",
-    "katex": "^0.19.1"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
@@ -51,6 +51,8 @@
     "@storybook/addon-docs": "11.0.2",
     "@storybook/builder-vite": "11.0.2",
     "@storybook/react-vite": "^11.0.2",
+    "@tailwindcss/forms": "^0.5.11",
+    "@tailwindcss/typography": "^0.5.20",
     "astro-eslint-parser": "^3.2.0",
     "clsx": "^2.1.1",
     "eslint": "^10.16.0",
@@ -63,6 +65,7 @@
     "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
     "storybook": "^11.0.2",
+    "tailwindcss-radix": "^4.0.2",
     "vite-plugin-checker": "^1.1.0",
     "vite-plugin-pages": "^0.33.3",
     "vitest": "^5.1.2"

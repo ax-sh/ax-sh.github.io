@@ -3,10 +3,9 @@ import mdx from '@astrojs/mdx';
 import partytown from '@astrojs/partytown';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
-import Pages from 'vite-plugin-pages';
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
-import checker from 'vite-plugin-checker';
+import Pages from 'vite-plugin-pages';
 
 const BASE_ROUTE = '/';
 // https://astro.build/config

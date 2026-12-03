@@ -1,4 +1,4 @@
-//{
+// {
 //  "extends": "astro/tsconfigs/strict",
 //  "compilerOptions": {
 //    "jsx": "react-jsx",
@@ -7,7 +7,7 @@
 //  },
 //  "include": [".astro/types.d.ts", "**/*"],
 //  "exclude": ["dist"]
-//}
+// }
 
 {
   "extends": "astro/tsconfigs/strict",
