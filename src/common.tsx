@@ -1,9 +1,9 @@
-export type ProjectProps = {
+export interface ProjectProps {
   name: string;
   link: string;
   image: string | null;
   external?: boolean;
-};
+}
 
 export const PROJECTS: ProjectProps[] = [
   {

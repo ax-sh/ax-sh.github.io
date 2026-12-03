@@ -1,10 +1,6 @@
 'use client';
 
-import React from 'react';
-
-declare module 'react-obfuscate';
-import Obfuscate from 'react-obfuscate';
-
+import type { IconType } from '../../../consts.ts';
 import {
   SiCodesandbox,
   SiDevdotto,
@@ -13,7 +9,12 @@ import {
   SiMaildotru,
   SiX as SiTwitter,
 } from '@icons-pack/react-simple-icons';
-import { data, type IconType } from '../../../consts.ts';
+
+import React from 'react';
+import Obfuscate from 'react-obfuscate';
+import { data } from '../../../consts.ts';
+
+declare module 'react-obfuscate';
 
 // temp hotfix for warning on console because of
 
@@ -42,7 +43,7 @@ export function GetIcon({ name }: { name: IconType | string }) {
     case 'Github':
       return <SiGithub {...props} />;
     case 'Email':
-      return <SiMaildotru title={'Email'} {...props} />;
+      return <SiMaildotru title="Email" {...props} />;
     case 'Dev':
       return <SiDevdotto {...props} />;
     default:

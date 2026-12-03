@@ -1,15 +1,16 @@
 import preview from '../../../../.storybook/preview.tsx';
 import { HeroSection } from './index.tsx';
 
-const meta = preview.meta({});
+const meta = preview.meta({
+  title: 'Hero section',
+  parameters: {
+    layout: 'fullscreen',
+  },
+  component: HeroSection,
+});
 
-export const PrimaryInAlert = meta.story({
+export const Default = meta.story({
   args: {
     children: 'HeroSection',
   },
-  render: (args) => (
-    <main className="min-h-screen w-screen overflow-hidden">
-      <HeroSection />
-    </main>
-  ),
 });

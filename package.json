@@ -23,13 +23,12 @@
     "pr:number": "gh pr view --json number --jq '.number' "
   },
   "dependencies": {
-    "react-obfuscate": "^3.7.0",
-    "@icons-pack/react-simple-icons": "10.0.0",
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/partytown": "^2.1.9",
     "@astrojs/react": "^7.1.9",
     "@eslint-react/eslint-plugin": "^5.30.8",
+    "@icons-pack/react-simple-icons": "10.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/markdown": "^1.2.1",
     "@tanstack/react-query": "^5.108.4",
@@ -41,6 +40,7 @@
     "katex": "^0.19.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-obfuscate": "^3.7.0",
     "react-router": "^8.5.3",
     "react-router-dom": "^7.18.7",
     "tailwindcss": "^4.3.5",

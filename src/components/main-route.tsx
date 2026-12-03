@@ -1,9 +1,9 @@
+import type { RouteObject } from 'react-router';
 /// <reference types="vite-plugin-pages/client-react" />
 import clsx from 'clsx';
 import React from 'react';
 import { HashRouter as Router, useRoutes } from 'react-router-dom';
 import routes from '~react-pages';
-import type { RouteObject } from 'react-router';
 
 export function Loader() {
   return <h5 className="animate-ping prose text-6xl">LOADING...</h5>;
