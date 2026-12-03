@@ -18,6 +18,8 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
+    "react-router": "^8.5.3",
+    "react-router-dom": "^7.18.7",
     "@astrojs/markdown-satteri": "^0.4.10",
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/partytown": "^2.1.9",
@@ -52,6 +54,7 @@
     "prettier-plugin-astro": "^1.1.1",
     "storybook": "11.0.1",
     "vite-plugin-checker": "^1.1.0",
+    "vite-plugin-pages": "^0.33.3",
     "vitest": "^5.1.2"
   }
 }

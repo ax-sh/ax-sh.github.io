@@ -1,6 +1,8 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
 import { DevBanner } from '../components/DevBanner.tsx';
+import { MainRoute } from '../components/main-route';
+import { PageRouteNav } from '../components/page-route-nav';
 
 import { IS_DEV_MODE, SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
 ---
@@ -12,5 +14,9 @@ import { IS_DEV_MODE, SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
   <body>
     {IS_DEV_MODE && <DevBanner />}
     <h1>Astro</h1>
+    <PageRouteNav client:only="react" />
+    <main>
+      <MainRoute client:only="react" />
+    </main>
   </body>
 </html>

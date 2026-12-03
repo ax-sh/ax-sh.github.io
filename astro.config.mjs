@@ -3,15 +3,18 @@ import mdx from '@astrojs/mdx';
 import partytown from '@astrojs/partytown';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
-/// <reference types="vitest/config" />
+import Pages from 'vite-plugin-pages';
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import checker from 'vite-plugin-checker';
+
+const BASE_ROUTE = '/';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://ax-sh.github.io',
   integrations: [react(), partytown(), mdx()],
   vite: {
+    // test: { globals: true },
     plugins: [
       // checker({
       //   typescript: true,
@@ -19,6 +22,14 @@ export default defineConfig({
       //     lintCommand: 'eslint "./src/**/*.{ts,tsx}"',
       //   },
       // }),
+      Pages({
+        dirs: [
+          {
+            dir: 'src/pages',
+            baseRoute: BASE_ROUTE,
+          },
+        ],
+      }),
       tailwindcss(),
     ],
     resolve: {
