@@ -105,17 +105,48 @@ const posts = await Promise.all(
   </nav>
 </section>
 
-{posts.map(({ id, data, Content }) => (
-  <article class:list="bg-white/2 z-50" data-route={`#/work/${id}/`} hidden>
-    <a href="#/" class="link">
-      ← All posts
-    </a>
-    <h1>{data.title}</h1>
-    <Content />
-  </article>
-))}
-<!--
-<BlogPostSpa />-->
+{posts.map(({ id, data, Content }) => {
+  const { heroImage, pubDate, updatedDate, title } = data;
+  return (
+    <article
+      class="bg-white z-50 container mx-auto p-3"
+      data-route={`#/work/${id}/`}
+      hidden
+    >
+      <a href="#/" class="link text-black">
+        ← All posts
+      </a>
+      <article class="w-full">
+        <div class="hero-image w-full">
+          {heroImage && (
+            <Image
+              class="block mx-auto rounded-md shadow-md"
+              width={1020}
+              height={510}
+              src={heroImage}
+              alt=""
+            />
+          )}
+        </div>
+        <div class="prose">
+          <div class="title">
+            <div class="date">
+              <FormattedDate date={pubDate} />
+              {updatedDate && (
+                <div class="last-updated-on">
+                  Last updated on <FormattedDate date={updatedDate} />
+                </div>
+              )}
+            </div>
+            <h1>{title}</h1>
+            <hr />
+          </div>
+          <Content />
+        </div>
+      </article>
+    </article>
+  );
+})}
 
 <script>
   function show() {

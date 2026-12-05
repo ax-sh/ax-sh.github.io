@@ -11,7 +11,7 @@ export const SOCIAL_LINKS = {
   LinkedIn: 'https://www.linkedin.com/in/axmin/',
   CodeSandbox: 'https://codesandbox.io/u/ax-sh',
   Dev: 'https://dev.to/axsh/',
-  Email: 'mailto:axmin.shrestha@pm.me',
+  Email: 'mailto:axmin.work@gmail.me',
   // Website: 'https://ax-sh.github.io/portfolio/',
   // CV: "",
 };
