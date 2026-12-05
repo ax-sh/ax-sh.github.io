@@ -5,8 +5,8 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
-import Pages from 'vite-plugin-pages';
 import { msw } from 'msw/vite';
+import Pages from 'vite-plugin-pages';
 
 const BASE_ROUTE = '/';
 // https://astro.build/config

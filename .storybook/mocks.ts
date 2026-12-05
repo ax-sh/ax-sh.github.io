@@ -1,4 +1,4 @@
-import { http, HttpResponse, delay } from 'msw';
+import { delay, http, HttpResponse } from 'msw';
 import { bypass } from 'msw/utils/bypass';
 
 /**
@@ -7,7 +7,7 @@ import { bypass } from 'msw/utils/bypass';
  * default; import it from a story when that day comes.
  */
 export const profileHandlers = [
-  http.get('/data.json', async ({ params, request }) => {
+  http.get('/data.json', async ({ request }) => {
     // const proxyUrl = new URL(request.url);
     //
     // // Modify the original URL to point to a different server.

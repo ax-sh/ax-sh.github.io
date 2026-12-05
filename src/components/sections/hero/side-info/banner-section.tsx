@@ -10,7 +10,7 @@ export function BannerSection({
   className = 'prose prose-xl prose-stone text-white prose-headings:text-green-500',
 }: BannerSectionProps) {
   const { data, isPending } = useDataQuery();
-  console.log();
+
   if (isPending)
     return (
       <div className={className}>

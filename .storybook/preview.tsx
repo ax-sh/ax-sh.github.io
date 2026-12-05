@@ -2,11 +2,12 @@ import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 // import { definePreview } from '@storybook-astro/framework';
 import { definePreview } from '@storybook/react-vite';
-import { withQueryClient } from './decorators.tsx';
-import '../src/styles/global.css';
+import { delay, http, HttpResponse } from 'msw';
 import addonMsw from 'msw-storybook-addon';
 import { setupWorker } from 'msw/browser';
-import { handlers } from './mocks.ts';
+import { withQueryClient } from './decorators.tsx';
+
+import '../src/styles/global.css';
 
 export default definePreview({
   addons: [
@@ -22,8 +23,15 @@ export default definePreview({
 
   beforeEach({ msw, parameters }) {
     const { role, fail, wait } = parameters.api;
-    console.log(role, fail, wait);
-    msw.use(...handlers);
+    console.debug(role, fail, wait);
+    // msw.use(...handlers);
+    msw.use(
+      http.get('/api/user', async () => {
+        await delay(wait);
+        if (fail) return new HttpResponse(null, { status: 500 });
+        return HttpResponse.json({ role });
+      }),
+    );
   },
 
   parameters: {

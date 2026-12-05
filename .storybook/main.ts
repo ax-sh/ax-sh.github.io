@@ -1,8 +1,8 @@
 // import { defineMain } from '@storybook-astro/framework/node';
 import { defineMain } from '@storybook/react-vite/node';
 import tailwindcss from '@tailwindcss/vite';
-import { msw } from 'msw/vite';
 import appRootPath from 'app-root-path';
+import { msw } from 'msw/vite';
 
 export default defineMain({
   staticDirs: [

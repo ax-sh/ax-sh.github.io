@@ -22,6 +22,7 @@ export default [
        */
       ignores: [
         '**/fixtures',
+        '**/public',
 
         'vitest.config.ts',
         // ...globs
@@ -33,7 +34,7 @@ export default [
         'no-console': [
           'warn',
           {
-            allow: ['info', 'error', 'table'],
+            allow: ['info', 'error', 'table', 'debug'],
           },
         ],
       },
