@@ -20,7 +20,7 @@ import { AstroIcon, DrizzleOrm, Prisma } from '@dev.icons/react/mono';
 
 import clsx from 'clsx';
 import React from 'react';
-import { DevIconWithToolTipChild } from '../dev-icon.tsx';
+import { CssTooltip, DevIconWithToolTipChild } from '../dev-icon.tsx';
 
 export function StacksSection({
   children,
@@ -95,7 +95,10 @@ export function Stacks() {
         </StackWrapper>
       </StacksSection>
       <StacksSection label="Frontend Stack">
-        <ReactQueryIcon />
+        <CssTooltip text="aaaa">
+          <ReactQueryIcon />
+        </CssTooltip>
+
         <TypescriptIcon />
         <Pwa />
         <NextjsIcon />

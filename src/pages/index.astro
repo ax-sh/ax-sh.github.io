@@ -14,7 +14,7 @@ import { IS_DEV_MODE, SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
   <body>
     {IS_DEV_MODE && <DevBanner />}
     <App client:only="react">
-      <section class:list={'container mx-auto'}>
+      <section class:list="container mx-auto">
         <WorkSection />
       </section>
     </App>

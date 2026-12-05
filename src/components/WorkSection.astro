@@ -25,30 +25,31 @@ const posts = await Promise.all(
   }
   ul li {
     width: calc(50% - 1rem);
+    & * {
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+    & img {
+      margin-bottom: 0.5rem;
+      border-radius: 12px;
+    }
+    & a {
+      display: block;
+    }
   }
-  ul li * {
-    text-decoration: none;
-    transition: 0.2s ease;
-  }
-  //ul li:first-child {
-  //  width: 100%;
-  //  margin-bottom: 1rem;
-  //  text-align: center;
-  //  & img {
-  //    width: 100%;
-  //  }
-  //  & .title {
-  //    font-size: 2.369rem;
-  //  }
-  //}
 
-  ul li img {
-    margin-bottom: 0.5rem;
-    border-radius: 12px;
+  ul li:first-child {
+    width: 100%;
+    margin-bottom: 1rem;
+    text-align: center;
+    & img {
+      width: 100%;
+    }
+    & .title {
+      font-size: 2.369rem;
+    }
   }
-  ul li a {
-    display: block;
-  }
+
   .title {
     margin: 0;
     color: rgb(var(--black));
@@ -82,31 +83,29 @@ const posts = await Promise.all(
   }
 </style>
 
-<section class:list={"my-8"}>
-
-<nav id="post-list">
-  <ul>
-    {posts.map(({ id, data }) => (
-      <li>
-        <a href={`#/work/${id}/`}>
-          {data.heroImage && (
-            <Image width={720} height={360} src={data.heroImage} alt="" />
-          )}
-          <h4 class="title">{data.title}</h4>
-          <p class="date">
-            <FormattedDate date={data.pubDate} />
-          </p>
-        </a>
-      </li>
-    ))}
-  </ul>
-</nav>
+<section class:list="my-8">
+  <nav id="post-list">
+    <ul>
+      {posts.map(({ id, data }) => (
+        <li>
+          <a href={`#/work/${id}/`}>
+            {data.heroImage && (
+              <Image width={720} height={360} src={data.heroImage} alt="" />
+            )}
+            <h4 class="title">{data.title}</h4>
+            <p class="date">
+              <FormattedDate date={data.pubDate} />
+            </p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 </section>
 
-
 {posts.map(({ id, data, Content }) => (
-  <article class:list={"bg-white/2 z-50"} data-route={`#/work/${id}/`} hidden>
-    <a href="#/" class:list="links">
+  <article class:list="bg-white/2 z-50" data-route={`#/work/${id}/`} hidden>
+    <a href="#/" class="link">
       ← All posts
     </a>
     <h1>{data.title}</h1>

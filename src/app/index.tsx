@@ -1,7 +1,7 @@
+import type { PropsWithChildren } from 'react';
 import { MainRoute, PageRouteNav } from '../components/main-route.tsx';
 import { HeroSection } from '../components/sections/hero';
 import { AppProvider } from './app-provider.tsx';
-import type { PropsWithChildren } from 'react';
 
 export function App({ children }: PropsWithChildren) {
   return (
