@@ -6,10 +6,10 @@ export function AppErrorBoundary({ children }: PropsWithChildren) {
     <ErrorBoundary
       // fallback={<p>Could not Fetch info</p>}
       fallbackRender={({ error, resetErrorBoundary }) => (
-        <article role="alert" className={'bg-white p-2 rounded-2xl'}>
+        <article role="alert" className="bg-white p-2 rounded-2xl">
           <p>Something went wrong: </p>
           <pre>{getErrorMessage(error)}</pre>
-          <button onClick={resetErrorBoundary} className={'link'}>
+          <button onClick={resetErrorBoundary} className="link">
             Try again
           </button>
         </article>

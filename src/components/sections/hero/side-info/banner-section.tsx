@@ -1,8 +1,8 @@
 'use client';
 
+import clsx from 'clsx';
 import { useDataQuery } from '../../../../hooks/use-data-query.ts';
 import { PlaceholderSkeleton } from './placeholder-skeleton.tsx';
-import clsx from 'clsx';
 
 interface BannerSectionProps {
   className?: string;
