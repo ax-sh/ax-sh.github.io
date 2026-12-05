@@ -81,11 +81,14 @@ const posts = await Promise.all(
     }
   }
 </style>
+
+<section class:list={"my-8"}>
+
 <nav id="post-list">
   <ul>
     {posts.map(({ id, data }) => (
       <li>
-        <a href={`#/blog/${id}/`}>
+        <a href={`#/work/${id}/`}>
           {data.heroImage && (
             <Image width={720} height={360} src={data.heroImage} alt="" />
           )}
@@ -98,18 +101,20 @@ const posts = await Promise.all(
     ))}
   </ul>
 </nav>
+</section>
+
 
 {posts.map(({ id, data, Content }) => (
-  <article class:list={"absolute top-0 bg-white/2 z-50"} data-route={`#/blog/${id}/`} hidden>
-    <a href="#/" class:list="link">
+  <article class:list={"bg-white/2 z-50"} data-route={`#/work/${id}/`} hidden>
+    <a href="#/" class:list="links">
       ← All posts
     </a>
     <h1>{data.title}</h1>
     <Content />
   </article>
 ))}
-
-<!--<BlogPostSpa />-->
+<!--
+<BlogPostSpa />-->
 
 <script>
   function show() {
@@ -124,11 +129,11 @@ const posts = await Promise.all(
     );
     posts.forEach((post) => (post.hidden = post !== open));
     document.getElementById('post-list')!.hidden = !!open;
-    if (heading) {
-      heading.scrollIntoView();
-    } else {
-      scrollTo(0, 0);
-    }
+    // if (heading) {
+    //   heading.scrollIntoView();
+    // } else {
+    //   scrollTo(0, 0);
+    // }
   }
   addEventListener('hashchange', show);
   show();
