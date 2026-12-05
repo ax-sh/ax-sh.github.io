@@ -1,6 +1,6 @@
-import * as React from 'react';
-
 import type { IconType } from './icon-types';
+
+import * as React from 'react';
 
 type CodesandboxProps = React.ComponentPropsWithoutRef<'svg'> & {
   /**
@@ -22,10 +22,10 @@ const defaultColor = '#151515';
 const CodesandboxIcon: IconType = React.forwardRef<
   SVGSVGElement,
   CodesandboxProps
->(function CodesandboxIcon(
+>((
   { title = 'CodeSandbox', color = 'currentColor', size = 24, ...others },
   ref,
-) {
+) => {
   if (color === 'default') {
     color = defaultColor;
   }

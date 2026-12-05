@@ -1,4 +1,5 @@
-import * as React from 'react';
+import type * as React from 'react';
+
 export type IconType = React.ForwardRefExoticComponent<
   Pick<
     React.SVGProps<SVGSVGElement>,

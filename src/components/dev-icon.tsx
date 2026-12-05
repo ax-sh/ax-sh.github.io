@@ -1,13 +1,10 @@
-import React, {
-  type CSSProperties,
-  type ComponentProps,
-  type PropsWithChildren,
-} from 'react';
+import type {ComponentProps, CSSProperties, PropsWithChildren} from 'react';
+import type {SimpleIcon} from 'simple-icons';
+import React from 'react';
 import SVG from 'react-inlinesvg';
 import { Tooltip } from 'react-tooltip';
-import { type SimpleIcon } from 'simple-icons';
 
-type DevIconProps = { readonly icon: SimpleIcon; readonly size: number };
+interface DevIconProps { readonly icon: SimpleIcon; readonly size: number }
 export function DevIcon({ icon, size }: DevIconProps) {
   return (
     <SVG
@@ -59,7 +56,7 @@ export function DevIconWithToolTipChild({
       <Tooltip
         style={tooltipStyle}
         id={id}
-        className={'bg-green-400! opacity-100'}
+        className="bg-green-400! opacity-100"
       >
         {title}
       </Tooltip>

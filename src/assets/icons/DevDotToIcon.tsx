@@ -1,6 +1,6 @@
-import * as React from 'react';
-
 import type { IconType } from './icon-types';
+
+import * as React from 'react';
 
 type DevDotToIconProps = React.ComponentPropsWithoutRef<'svg'> & {
   /**
@@ -22,10 +22,10 @@ const defaultColor = '#0A0A0A';
 const DevDotToIcon: IconType = React.forwardRef<
   SVGSVGElement,
   DevDotToIconProps
->(function DevDotToIcon(
+>((
   { title = 'dev.to', color = 'currentColor', size = 24, ...others },
   ref,
-) {
+) => {
   if (color === 'default') {
     color = defaultColor;
   }

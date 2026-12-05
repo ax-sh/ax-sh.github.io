@@ -1,6 +1,6 @@
-import * as React from 'react';
-
 import type { IconType } from './icon-types';
+
+import * as React from 'react';
 
 type GithubProps = React.ComponentPropsWithoutRef<'svg'> & {
   /**
@@ -20,10 +20,10 @@ type GithubProps = React.ComponentPropsWithoutRef<'svg'> & {
 const defaultColor = '#181717';
 
 const GithubIcon: IconType = React.forwardRef<SVGSVGElement, GithubProps>(
-  function SiGithub(
+  (
     { title = 'GitHub', color = 'currentColor', size = 24, ...others },
     ref,
-  ) {
+  ) => {
     if (color === 'default') {
       color = defaultColor;
     }

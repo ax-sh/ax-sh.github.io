@@ -4,15 +4,14 @@ import type { PersonalIconType } from '../../../../consts.ts';
 
 import React from 'react';
 import Obfuscate from 'react-obfuscate';
-import { data } from '../../../../consts.ts';
-import LinkedinIcon from '../../../../assets/icons/LinkedinIcon.tsx';
 import CodesandboxIcon from '../../../../assets/icons/CodesandboxIcon.tsx';
-import GithubIcon from '../../../../assets/icons/GithubIcon.tsx';
 import DevDotToIcon from '../../../../assets/icons/DevDotToIcon.tsx';
 import EmailIcon from '../../../../assets/icons/EmailIcon.tsx';
+import GithubIcon from '../../../../assets/icons/GithubIcon.tsx';
+import LinkedinIcon from '../../../../assets/icons/LinkedinIcon.tsx';
 import TwitterIcon from '../../../../assets/icons/TwitterIcon.tsx';
+import { data } from '../../../../consts.ts';
 import { DevIconWithToolTipChild } from '../../../dev-icon.tsx';
-import { Tooltip } from 'react-tooltip';
 //
 // // temp hotfix for warning on console because of
 //

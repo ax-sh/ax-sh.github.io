@@ -1,6 +1,6 @@
-import * as React from 'react';
-
 import type { IconType } from './icon-types';
+
+import * as React from 'react';
 
 type LinkedinProps = React.ComponentPropsWithoutRef<'svg'> & {
   /**
@@ -20,10 +20,10 @@ type LinkedinProps = React.ComponentPropsWithoutRef<'svg'> & {
 const defaultColor = '#0A66C2';
 
 const LinkedinIcon: IconType = React.forwardRef<SVGSVGElement, LinkedinProps>(
-  function LinkedinIcon(
+  (
     { title = 'LinkedIn', color = 'currentColor', size = 24, ...others },
     ref,
-  ) {
+  ) => {
     if (color === 'default') {
       color = defaultColor;
     }
