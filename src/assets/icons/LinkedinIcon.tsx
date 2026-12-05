@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import type { IconType } from './icon-types';
 
-type SiLinkedinProps = React.ComponentPropsWithoutRef<'svg'> & {
+type LinkedinProps = React.ComponentPropsWithoutRef<'svg'> & {
   /**
    * The title provides an accessible short text description to the SVG
    */
@@ -19,8 +19,8 @@ type SiLinkedinProps = React.ComponentPropsWithoutRef<'svg'> & {
 
 const defaultColor = '#0A66C2';
 
-const SiLinkedin: IconType = React.forwardRef<SVGSVGElement, SiLinkedinProps>(
-  function SiLinkedin(
+const LinkedinIcon: IconType = React.forwardRef<SVGSVGElement, LinkedinProps>(
+  function LinkedinIcon(
     { title = 'LinkedIn', color = 'currentColor', size = 24, ...others },
     ref,
   ) {
@@ -45,4 +45,4 @@ const SiLinkedin: IconType = React.forwardRef<SVGSVGElement, SiLinkedinProps>(
   },
 );
 
-export { SiLinkedin as default, defaultColor };
+export { LinkedinIcon as default, defaultColor };

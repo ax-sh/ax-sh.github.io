@@ -1,6 +1,6 @@
 'use client';
 
-import { useDataQuery } from '../../../hooks/use-data-query.ts';
+import { useDataQuery } from '../../../../hooks/use-data-query.ts';
 import { PlaceholderSkeleton } from './placeholder-skeleton.tsx';
 
 interface BannerSectionProps {

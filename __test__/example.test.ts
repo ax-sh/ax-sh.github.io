@@ -1,3 +1,5 @@
+/// <reference types="astro/client" />
+
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { expect, it } from 'vitest';
 import Card from './Card.astro';

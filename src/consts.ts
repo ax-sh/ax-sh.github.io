@@ -6,15 +6,18 @@ export const SITE_DESCRIPTION = 'Welcome to my website!';
 
 export const IS_DEV_MODE = import.meta.env.MODE === 'development';
 
+export const SOCIAL_LINKS = {
+  Github: 'https://github.com/ax-sh',
+  LinkedIn: 'https://www.linkedin.com/in/axmin/',
+  CodeSandbox: 'https://codesandbox.io/u/ax-sh',
+  Dev: 'https://dev.to/axsh/',
+  Email: 'mailto:axmin.shrestha@pm.me',
+  // Website: 'https://ax-sh.github.io/portfolio/',
+  // CV: "",
+};
+
 export const data = {
-  links: {
-    Github: 'https://github.com/ax-sh',
-    LinkedIn: 'https://www.linkedin.com/in/axmin/',
-    CodeSandbox: 'https://codesandbox.io/u/ax-sh',
-    Dev: 'https://dev.to/axsh/',
-    Email: 'mailto:axmin.shrestha@pm.me',
-    // Website: 'https://ax-sh.github.io/portfolio/',
-    // CV: "",
-  },
+  links: SOCIAL_LINKS,
 } as const;
-export type IconType = keyof (typeof data)['links'];
+// export type PersonalIconType = keyof (typeof data)['links'];
+export type PersonalIconType = keyof (typeof data)['links'];

@@ -1,14 +1,15 @@
 import type { ImgHTMLAttributes, PropsWithChildren } from 'react';
 import clsx from 'clsx';
 
-type ImageContainProps = ImgHTMLAttributes<HTMLImageElement> & { src: string };
+type ImageContainProps = ImgHTMLAttributes<HTMLImageElement>;
+// & { src: string };
 
 export function ImageContain({ alt, className, ...props }: ImageContainProps) {
   return (
     <img
       alt={alt}
       className={clsx(
-        'absolute top-0 left-0 right-0 bottom-0 w-full h-full object-contain object-bottom',
+        'absolute inset-0 w-full h-full object-contain object-bottom',
         className,
       )}
       {...props}
@@ -57,16 +58,18 @@ function HeroImageContainer({ children }: PropsWithChildren) {
 
 export function HeroSectionContent({ children }: PropsWithChildren) {
   return (
-    <HeroImageContainer>
-      <section
-        className={clsx(
-          'h-full w-full',
-          'box-border p-4 md:p-4',
-          'grid place-content-center prose',
-        )}
-      >
-        {children}
-      </section>
-    </HeroImageContainer>
+    <section className="min-h-screen overflow-hidden box-border">
+      <HeroImageContainer>
+        <article
+          className={clsx(
+            'h-full w-full',
+            'box-border p-4 md:p-4',
+            'grid place-content-center prose',
+          )}
+        >
+          {children}
+        </article>
+      </HeroImageContainer>
+    </section>
   );
 }

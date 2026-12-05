@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import type { IconType } from './icon-types';
 
-type SiCodesandboxProps = React.ComponentPropsWithoutRef<'svg'> & {
+type CodesandboxProps = React.ComponentPropsWithoutRef<'svg'> & {
   /**
    * The title provides an accessible short text description to the SVG
    */
@@ -19,10 +19,10 @@ type SiCodesandboxProps = React.ComponentPropsWithoutRef<'svg'> & {
 
 const defaultColor = '#151515';
 
-const SiCodesandbox: IconType = React.forwardRef<
+const CodesandboxIcon: IconType = React.forwardRef<
   SVGSVGElement,
-  SiCodesandboxProps
->(function SiCodesandbox(
+  CodesandboxProps
+>(function CodesandboxIcon(
   { title = 'CodeSandbox', color = 'currentColor', size = 24, ...others },
   ref,
 ) {
@@ -46,4 +46,4 @@ const SiCodesandbox: IconType = React.forwardRef<
   );
 });
 
-export { SiCodesandbox as default, defaultColor };
+export { CodesandboxIcon as default, defaultColor };
