@@ -1,10 +1,21 @@
 // import { defineMain } from '@storybook-astro/framework/node';
 import { defineMain } from '@storybook/react-vite/node';
 import tailwindcss from '@tailwindcss/vite';
+import { msw } from 'msw/vite';
+import appRootPath from 'app-root-path';
 
 export default defineMain({
+  staticDirs: [
+    appRootPath.resolve('public'),
+    // '../static'
+  ],
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
-  addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
+  addons: [
+    '@storybook/addon-a11y',
+    '@storybook/addon-docs',
+    'msw-storybook-addon',
+  ],
+
   // framework: {
   //   name: '@storybook-astro/framework',
   //   options: {},
@@ -23,7 +34,7 @@ export default defineMain({
       ...config,
       // Serves the Service Worker the preview's runtime registers. Appended,
       // never assigned: replacing `plugins` would drop UnoCSS too.
-      plugins: [...(config.plugins ?? []), tailwindcss()],
+      plugins: [...(config.plugins ?? []), tailwindcss(), msw()],
     };
     // const { mergeConfig } = await import('vite');
     //

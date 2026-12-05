@@ -4,9 +4,25 @@ import addonDocs from '@storybook/addon-docs';
 import { definePreview } from '@storybook/react-vite';
 import { withQueryClient } from './decorators.tsx';
 import '../src/styles/global.css';
+import addonMsw from 'msw-storybook-addon';
+import { setupWorker } from 'msw/browser';
+import { handlers } from './mocks.ts';
 
 export default definePreview({
-  addons: [addonA11y(), addonDocs()],
+  addons: [
+    addonA11y(),
+    addonDocs(),
+    addonMsw(async () => {
+      // StorybookDefault.handlers
+      const worker = setupWorker();
+      await worker.start({ onUnhandledFrame: 'error' });
+      return worker;
+    }),
+  ],
+  beforeEach({ msw }) {
+    msw.use(...handlers);
+  },
+
   parameters: {
     controls: {
       matchers: {
