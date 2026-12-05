@@ -34,7 +34,18 @@ export function StacksSection({
         'flex items-center flex-wrap gap-2',
       )}
     >
-      {children}
+      {/* eslint-disable-next-line react/no-children-map -- wraps each child in <li> by design */}
+      {React.Children.map(children, (child) => {
+        if (!React.isValidElement(child)) return child;
+
+        return (
+          // @ts-expect-error fixme later the displayName is there but not typesafe
+          <CssTooltip text={child.type.displayName?.replace(/icon/i, '')}>
+            {/* eslint-disable-next-line react/no-clone-element -- wraps each child in <li> by design */}
+            {React.cloneElement<any>(child, { size: 32 })}
+          </CssTooltip>
+        );
+      })}
     </section>
   );
 }
@@ -95,9 +106,7 @@ export function Stacks() {
         </StackWrapper>
       </StacksSection>
       <StacksSection label="Frontend Stack">
-        <CssTooltip text="aaaa">
-          <ReactQueryIcon />
-        </CssTooltip>
+        <ReactQueryIcon />
 
         <TypescriptIcon />
         <Pwa />
