@@ -1,11 +1,13 @@
 import { MainRoute, PageRouteNav } from '../components/main-route.tsx';
 import { HeroSection } from '../components/sections/hero';
 import { AppProvider } from './app-provider.tsx';
+import type { PropsWithChildren } from 'react';
 
-export function App() {
+export function App({ children }: PropsWithChildren) {
   return (
     <AppProvider>
       <HeroSection />
+      {children}
       <main className="min-h-screen overflow-hidden">
         <hr />
         <article className="prose prose-xl prose-h1:text-5xl prose-h1:font-extrabold">
