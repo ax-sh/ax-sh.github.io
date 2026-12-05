@@ -35,7 +35,13 @@ export default defineConfig({
       tsconfigPaths: true,
     },
   },
+
   fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Josefin Sans',
+      cssVariable: '--font-josefin',
+    },
     {
       provider: fontProviders.google(),
       name: 'Inter',
