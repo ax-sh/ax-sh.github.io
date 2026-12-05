@@ -9,6 +9,7 @@ export default antfu(
     typescript: true,
     prettier: true,
     gitignore: true,
+    test: true,
     // unocss: true,
 
     /**

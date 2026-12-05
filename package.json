@@ -5,6 +5,19 @@
   "engines": {
     "node": ">=22.23.4"
   },
+  "workspaces": {
+    "packages": [
+      "packages/*"
+    ],
+    "catalogs": {
+      "testing": {
+        "msw": "3.0.8",
+        "vite-plugin-checker": "1.1.0",
+        "@testing-library/jest-dom": "8.0.0",
+        "eslint-plugin-storybook": "11.0.2"
+      }
+    }
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -28,7 +41,7 @@
     "@astrojs/partytown": "^2.1.9",
     "@astrojs/react": "^7.1.9",
     "@eslint-react/eslint-plugin": "^5.30.8",
-    "@icons-pack/react-simple-icons": "10.0.0",
+    "@icons-pack/react-simple-icons": "^13.16.0",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/markdown": "^1.2.1",
     "@tanstack/react-query": "^5.108.4",
@@ -72,12 +85,14 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "execa": "^10.2.1",
     "happy-dom": "^21.0.4",
-    "knip": "^6.51.0",
+    "knip": "^6.51.1",
     "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
     "storybook": "^11.0.2",
     "tailwindcss-radix": "^4.0.2",
-    "vite-plugin-checker": "^1.1.0",
+    "msw": "catalog:testing",
+    "vite-plugin-checker": "catalog:testing",
+    "eslint-plugin-storybook": "catalog:testing",
     "vite-plugin-pages": "^0.33.3",
     "vitest": "^5.1.2"
   }
