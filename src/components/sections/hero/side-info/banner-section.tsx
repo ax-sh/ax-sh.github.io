@@ -24,7 +24,11 @@ export function BannerSection({
       </div>
     );
   if (isError) {
-    return <p className={clsx( 'text-rose-500')}>Error Fetching info: {error.message}</p>;
+    return (
+      <p className={clsx('text-rose-500')}>
+        Error Fetching info: {error.message}
+      </p>
+    );
   }
 
   return (

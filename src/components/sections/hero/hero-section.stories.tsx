@@ -1,5 +1,5 @@
-import { delay, http, HttpResponse } from 'msw';
-import { bypass } from 'msw/utils/bypass';
+import { delay, http, HttpResponse, bypass } from 'msw';
+
 import preview from '../../../../.storybook/preview.tsx';
 import { HeroSection } from './index.tsx';
 
