@@ -19,11 +19,15 @@ export default definePreview({
       return worker;
     }),
   ],
-  beforeEach({ msw }) {
+
+  beforeEach({ msw, parameters }) {
+    const { role, fail, wait } = parameters.api;
+    console.log(role, fail, wait);
     msw.use(...handlers);
   },
 
   parameters: {
+    api: { role: 'guest', fail: false, wait: 0 }, // defaults
     controls: {
       matchers: {
         color: /(background|color)$/i,
