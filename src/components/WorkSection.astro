@@ -4,10 +4,12 @@ import { getCollection, render } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
 
 const posts = await Promise.all(
-  (await getCollection('blog')).map(async (post) => ({
-    ...post,
-    ...(await render(post)),
-  })),
+  (await getCollection('blog'))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .map(async (post) => ({
+      ...post,
+      ...(await render(post)),
+    })),
 );
 ---
 
