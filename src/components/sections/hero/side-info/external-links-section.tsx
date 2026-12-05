@@ -56,7 +56,10 @@ export function ExternalLinksSection() {
         {Object.entries(data.links).map(([label, value]) => (
           <li key={label}>
             <Obfuscate target="_blank" href={value}>
-              <DevIconWithToolTipChild title={label}>
+              <DevIconWithToolTipChild
+                title={label}
+                // tooltipStyle={{ background: 'white' }}
+              >
                 <GetIcon name={label} />
               </DevIconWithToolTipChild>
             </Obfuscate>

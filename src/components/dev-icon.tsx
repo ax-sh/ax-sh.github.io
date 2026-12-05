@@ -53,10 +53,14 @@ export function DevIconWithToolTipChild({
   const id = title;
   return (
     <>
-      <span className="cursor-pointer" data-tooltip-id={id}>
+      <span className="cursor-pointer " data-tooltip-id={id}>
         {children}
       </span>
-      <Tooltip style={tooltipStyle} id={id}>
+      <Tooltip
+        style={tooltipStyle}
+        id={id}
+        className={'bg-green-400! opacity-100'}
+      >
         {title}
       </Tooltip>
     </>
