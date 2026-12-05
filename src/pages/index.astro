@@ -3,6 +3,7 @@ import { App } from '../app';
 import BaseHead from '../components/BaseHead.astro';
 
 import { DevBanner } from '../components/dev-banner.tsx';
+import WorkSection from '../components/WorkSection.astro';
 import { IS_DEV_MODE, SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
 ---
 
@@ -13,5 +14,6 @@ import { IS_DEV_MODE, SITE_DESCRIPTION, SITE_TITLE } from '../consts.ts';
   <body>
     {IS_DEV_MODE && <DevBanner />}
     <App client:only="react" />
+    <WorkSection />
   </body>
 </html>

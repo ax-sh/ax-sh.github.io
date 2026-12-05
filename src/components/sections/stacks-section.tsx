@@ -49,7 +49,6 @@ export function StackWrapper<T extends { size: number }>({
 }: StackWrapperProps<T>) {
   return (
     <span className="bg-whi te flex gap-2 p-4">
-
       {/* eslint-disable-next-line react/no-children-map -- wraps each child in <li> by design */}
       {React.Children.map(children, (child) => {
         if (!React.isValidElement<T>(child)) return child;
