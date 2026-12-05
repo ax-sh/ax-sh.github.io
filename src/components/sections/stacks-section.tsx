@@ -1,5 +1,6 @@
 import type { PropsWithChildren } from 'react';
 import {
+  _React,
   Aws,
   AwsAmplify,
   DockerIcon,
@@ -13,10 +14,11 @@ import {
   Pwa,
   ReactQueryIcon,
   StorybookIcon,
+  TailwindIcon,
   TypescriptIcon,
   Vitest,
 } from '@dev.icons/react';
-import { AstroIcon, DrizzleOrm, Prisma } from '@dev.icons/react/mono';
+import { AstroIcon, DrizzleOrm, Prisma, ShadcnUi } from '@dev.icons/react/mono';
 
 import clsx from 'clsx';
 import React from 'react';
@@ -106,15 +108,17 @@ export function Stacks() {
         </StackWrapper>
       </StacksSection>
       <StacksSection label="Frontend Stack">
-        <ReactQueryIcon />
-
         <TypescriptIcon />
-        <Pwa />
+        <_React />
         <NextjsIcon />
+        <ReactQueryIcon />
         <StorybookIcon />
         <Vitest />
         <Msw />
         <Playwright />
+        <Pwa />
+        <TailwindIcon />
+        <ShadcnUi   />
       </StacksSection>
     </article>
   );
