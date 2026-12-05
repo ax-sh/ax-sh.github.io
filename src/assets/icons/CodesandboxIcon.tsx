@@ -19,6 +19,7 @@ type CodesandboxProps = React.ComponentPropsWithoutRef<'svg'> & {
 
 const defaultColor = '#151515';
 
+// eslint-disable-next-line react/no-forward-ref
 const CodesandboxIcon: IconType = React.forwardRef<
   SVGSVGElement,
   CodesandboxProps

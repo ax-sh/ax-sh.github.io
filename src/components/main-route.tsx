@@ -1,7 +1,7 @@
 /// <reference types="vite-plugin-pages/client-react" />
 import type { RouteObject } from 'react-router';
 import clsx from 'clsx';
-import React, { useEffect, useState } from 'react';
+import React, { useSyncExternalStore } from 'react';
 import { HashRouter as Router, useRoutes } from 'react-router-dom';
 import routes from '~react-pages';
 
@@ -43,16 +43,26 @@ export function MainRoute() {
 
 const toHash = (p?: string) => `#/${p === '/' || p === '' ? '' : p}`;
 
-export function PageRouteNavImp({ pages }: { pages: RouteObject[] }) {
-  // Start empty so SSR output matches the first client render (no hydration mismatch)
-  const [hash, setHash] = useState('');
+// Defined outside the component so React doesn't resubscribe on every render
+function subscribeToHash(onChange: () => void) {
+  window.addEventListener('hashchange', onChange);
+  return () => window.removeEventListener('hashchange', onChange);
+}
 
-  useEffect(() => {
-    const read = () => setHash(window.location.hash || '#/');
-    read(); // read the current hash on mount
-    window.addEventListener('hashchange', read);
-    return () => window.removeEventListener('hashchange', read);
-  }, []);
+const getHash = () => window.location.hash || '#/';
+const getServerHash = () => ''; // used for SSR and hydration
+
+export function PageRouteNavImp({ pages }: { pages: RouteObject[] }) {
+  const hash = useSyncExternalStore(subscribeToHash, getHash, getServerHash);
+  // // Start empty so SSR output matches the first client render (no hydration mismatch)
+  // const [hash, setHash] = useState('');
+  //
+  // useEffect(() => {
+  //   const read = () => setHash(window.location.hash || '#/');
+  //   read(); // read the current hash on mount
+  //   window.addEventListener('hashchange', read);
+  //   return () => window.removeEventListener('hashchange', read);
+  // }, []);
   return (
     <ul className="flex gap-2">
       {pages.map((i) => {

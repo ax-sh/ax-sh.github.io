@@ -19,6 +19,7 @@ type GithubProps = React.ComponentPropsWithoutRef<'svg'> & {
 
 const defaultColor = '#181717';
 
+// eslint-disable-next-line react/no-forward-ref
 const GithubIcon: IconType = React.forwardRef<SVGSVGElement, GithubProps>(
   ({ title = 'GitHub', color = 'currentColor', size = 24, ...others }, ref) => {
     if (color === 'default') {

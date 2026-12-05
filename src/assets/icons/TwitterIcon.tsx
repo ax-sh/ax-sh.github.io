@@ -19,6 +19,7 @@ type SiXProps = React.ComponentPropsWithoutRef<'svg'> & {
 
 const defaultColor = '#000000';
 
+// eslint-disable-next-line react/no-forward-ref
 const TwitterIcon: IconType = React.forwardRef<SVGSVGElement, SiXProps>(
   ({ title = 'X', color = 'currentColor', size = 24, ...others }, ref) => {
     if (color === 'default') {

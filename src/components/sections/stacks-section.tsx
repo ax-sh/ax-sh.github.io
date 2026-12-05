@@ -49,6 +49,8 @@ export function StackWrapper<T extends { size: number }>({
 }: StackWrapperProps<T>) {
   return (
     <span className="bg-whi te flex gap-2 p-4">
+
+      {/* eslint-disable-next-line react/no-children-map -- wraps each child in <li> by design */}
       {React.Children.map(children, (child) => {
         if (!React.isValidElement<T>(child)) return child;
 
@@ -61,9 +63,10 @@ export function StackWrapper<T extends { size: number }>({
 
         return (
           <DevIconWithToolTipChild
-            // @ts-ignore
+            // @ts-expect-error fixme later the displayName is there but not typesafe
             title={child.type.displayName}
           >
+            {/* eslint-disable-next-line react/no-clone-element -- wraps each child in <li> by design */}
             {React.cloneElement<T>(child, injected)}
           </DevIconWithToolTipChild>
         );

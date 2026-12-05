@@ -1,6 +1,5 @@
 import type { PropsWithChildren } from 'react';
-import clsx from 'clsx';
-import { Children } from 'react';
+import { RobustMarqueeContainer } from '../../../robust-marquee-container.tsx';
 
 function InfiniteStacksLoopMarquee({ children }: PropsWithChildren) {
   return (
@@ -11,27 +10,28 @@ function InfiniteStacksLoopMarquee({ children }: PropsWithChildren) {
   );
 }
 
-function MarqueeContainer({ children }: PropsWithChildren) {
-  return (
-    <ul
-      className={clsx(
-        'list-none m-0 p-0 [&_li]:m-0 [&_li]:p-0',
-        'flex',
-        '[&_img]:max-w-none [&_img]:w-8 [&_img]:mx-1 animate-infinite-scroll',
-      )}
-    >
-      {Children.map(children, (child, i) => (
-        <li key={`marquee-item-${i.toString()}`}>{child}</li>
-      ))}
-    </ul>
-  );
-}
+// function MarqueeContainer({ children }: PropsWithChildren) {
+//   return (
+//     <ul
+//       className={clsx(
+//         'list-none m-0 p-0 [&_li]:m-0 [&_li]:p-0',
+//         'flex',
+//         '[&_img]:max-w-none [&_img]:w-8 [&_img]:mx-1 animate-infinite-scroll',
+//       )}
+//     >
+//       {/* eslint-disable-next-line react/no-children-map -- wraps each child in <li> by design */}
+//       {Children.map(children, (child, i) => (
+//         <li key={`marquee-item-${i.toString()}`}>{child}</li>
+//       ))}
+//     </ul>
+//   );
+// }
 
 export function MainStacksSection() {
   return (
     <section className="w-96 mask-[linear-gradient(to_right,transparent_0,black_128px,black_calc(100%-200px),transparent_100%)]">
       <InfiniteStacksLoopMarquee>
-        <MarqueeContainer>
+        <RobustMarqueeContainer>
           <img
             alt="javascript"
             src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
@@ -97,7 +97,7 @@ export function MainStacksSection() {
           {/*  alt={"go"} */}
           {/*  src='https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg' */}
           {/* /> */}
-        </MarqueeContainer>
+        </RobustMarqueeContainer>
       </InfiniteStacksLoopMarquee>
     </section>
   );

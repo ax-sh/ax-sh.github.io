@@ -19,6 +19,7 @@ type LinkedinProps = React.ComponentPropsWithoutRef<'svg'> & {
 
 const defaultColor = '#0A66C2';
 
+// eslint-disable-next-line react/no-forward-ref
 const LinkedinIcon: IconType = React.forwardRef<SVGSVGElement, LinkedinProps>(
   (
     { title = 'LinkedIn', color = 'currentColor', size = 24, ...others },
