@@ -57,7 +57,6 @@ export function ExternalLinksSection() {
       <ul className="flex w-60 justify-between pointer-events-auto list-none">
         {Object.entries(data.links).map(([label, value]) => (
           <li key={label}>
-            {/* @ts-expect-error skip error caused by types for non ts lib */}
             <Obfuscate target="_blank" href={value}>
               <GetIcon name={label} />
             </Obfuscate>
