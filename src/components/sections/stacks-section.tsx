@@ -1,0 +1,115 @@
+import type { PropsWithChildren } from 'react';
+import {
+  Aws,
+  AwsAmplify,
+  DockerIcon,
+  GithubActions,
+  Graphql,
+  Hono,
+  Msw,
+  NextjsIcon,
+  Playwright,
+  PocketBase,
+  Pwa,
+  ReactQueryIcon,
+  StorybookIcon,
+  TypescriptIcon,
+  Vitest,
+} from '@dev.icons/react';
+import { AstroIcon, DrizzleOrm, Prisma } from '@dev.icons/react/mono';
+
+import clsx from 'clsx';
+import React from 'react';
+import { DevIconWithToolTipChild } from '../dev-icon.tsx';
+
+export function StacksSection({
+  children,
+  label,
+}: PropsWithChildren<{ readonly label: string }>) {
+  return (
+    <section
+      data-before={label}
+      className={clsx(
+        'before:content-[attr(data-before)]',
+        'flex items-center flex-wrap gap-2',
+      )}
+    >
+      {children}
+    </section>
+  );
+}
+
+type StackWrapperProps<T extends { size: number }> = PropsWithChildren<
+  Omit<Partial<T>, 'size' | 'children'>
+>;
+
+export function StackWrapper<T extends { size: number }>({
+  children,
+  ...extraProps
+}: StackWrapperProps<T>) {
+  return (
+    <span className="bg-whi te flex gap-2 p-4">
+      {React.Children.map(children, (child) => {
+        if (!React.isValidElement<T>(child)) return child;
+
+        // NOTE `Omit<Partial<T>, …>` can't be reduced for unresolved T, so we
+        // assert the shape we already know is correct.
+        const injected = {
+          ...extraProps,
+          size: 32,
+        } as Partial<T> & React.Attributes;
+
+        return (
+          <DevIconWithToolTipChild
+            // @ts-ignore
+            title={child.type.displayName}
+          >
+            {React.cloneElement<T>(child, injected)}
+          </DevIconWithToolTipChild>
+        );
+      })}
+    </span>
+  );
+}
+
+export function Stacks() {
+  return (
+    <article>
+      <StacksSection label="Main Stack">
+        <StackWrapper>
+          <DrizzleOrm />
+
+          <Hono />
+
+          <Graphql />
+          <DockerIcon />
+          <GithubActions />
+
+          <PocketBase />
+          <AstroIcon />
+          <Prisma />
+          <Aws />
+          <AwsAmplify />
+        </StackWrapper>
+      </StacksSection>
+      <StacksSection label="Frontend Stack">
+        <ReactQueryIcon />
+        <TypescriptIcon />
+        <Pwa />
+        <NextjsIcon />
+        <StorybookIcon />
+        <Vitest />
+        <Msw />
+        <Playwright />
+      </StacksSection>
+    </article>
+  );
+}
+
+export function StacksSectionContainer() {
+  return (
+    <section className="mx-auto container">
+      <Stacks />
+    </section>
+  );
+}

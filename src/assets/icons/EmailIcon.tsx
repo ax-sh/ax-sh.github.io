@@ -19,10 +19,7 @@ type EmailIconProps = React.ComponentPropsWithoutRef<'svg'> & {
 const defaultColor = '#005FF9';
 
 const EmailIcon: IconType = React.forwardRef<SVGSVGElement, EmailIconProps>(
-  (
-    { title = 'E-Mail', color = 'currentColor', size = 24, ...others },
-    ref,
-  ) => {
+  ({ title = 'E-Mail', color = 'currentColor', size = 24, ...others }, ref) => {
     if (color === 'default') {
       color = defaultColor;
     }

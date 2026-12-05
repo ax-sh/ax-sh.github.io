@@ -20,10 +20,7 @@ type SiXProps = React.ComponentPropsWithoutRef<'svg'> & {
 const defaultColor = '#000000';
 
 const TwitterIcon: IconType = React.forwardRef<SVGSVGElement, SiXProps>(
-  (
-    { title = 'X', color = 'currentColor', size = 24, ...others },
-    ref,
-  ) => {
+  ({ title = 'X', color = 'currentColor', size = 24, ...others }, ref) => {
     if (color === 'default') {
       color = defaultColor;
     }
