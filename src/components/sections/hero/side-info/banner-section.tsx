@@ -2,6 +2,7 @@
 
 import { useDataQuery } from '../../../../hooks/use-data-query.ts';
 import { PlaceholderSkeleton } from './placeholder-skeleton.tsx';
+import clsx from 'clsx';
 
 interface BannerSectionProps {
   className?: string;
@@ -9,7 +10,7 @@ interface BannerSectionProps {
 export function BannerSection({
   className = 'prose prose-xl prose-stone text-white prose-headings:text-green-500',
 }: BannerSectionProps) {
-  const { data, isPending } = useDataQuery();
+  const { data, isPending, isError, error } = useDataQuery();
 
   if (isPending)
     return (
@@ -22,10 +23,14 @@ export function BannerSection({
         </p>
       </div>
     );
+  if (isError) {
+    return <p className={clsx( 'text-rose-500')}>Error Fetching info: {error.message}</p>;
+  }
+
   return (
     <div className={className}>
-      <h1>{data.title}</h1>
-      <p>{data.description}</p>
+      <h1>{data?.title}</h1>
+      <p>{data?.description}</p>
     </div>
   );
 }
