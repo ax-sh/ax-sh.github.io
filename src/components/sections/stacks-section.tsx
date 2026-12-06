@@ -118,7 +118,7 @@ export function Stacks() {
         <Playwright />
         <Pwa />
         <TailwindIcon />
-        <ShadcnUi   />
+        <ShadcnUi />
       </StacksSection>
     </article>
   );

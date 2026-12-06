@@ -1,5 +1,6 @@
 import type { MarkdownComponents } from '@tanstack/markdown/react';
 import { Markdown } from '@tanstack/markdown/react';
+import { quotesAndBrackets } from './portfolio/quotes-and-brackets.ts';
 
 const components = {
   h1(i) {
@@ -8,10 +9,14 @@ const components = {
   },
 } satisfies MarkdownComponents;
 
+const extensions = [quotesAndBrackets];
+
 export function MarkdownArticle({ source }: { source: string }) {
   return (
     <article>
-      <Markdown components={components}>{source}</Markdown>
+      <Markdown components={components} extensions={extensions}>
+        {source}
+      </Markdown>
     </article>
   );
 }

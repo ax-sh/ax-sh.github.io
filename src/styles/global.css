@@ -95,7 +95,11 @@ body {
 ::-webkit-scrollbar-thumb {
   padding: 1rem;
   border-radius: 100vh;
-  background: linear-gradient(rgb(134, 239, 172), rgb(59, 130, 246), rgb(147, 51, 234));
+  background: linear-gradient(
+    rgb(134, 239, 172),
+    rgb(59, 130, 246),
+    rgb(147, 51, 234)
+  );
 }
 
 /* Gradient Scroll Bar */
@@ -117,7 +121,11 @@ body {
 ::-webkit-scrollbar-thumb {
   padding: 1rem;
   border-radius: 100vh;
-  background: linear-gradient(rgb(134, 239, 172), rgb(59, 130, 246), rgb(147, 51, 234));
+  background: linear-gradient(
+    rgb(134, 239, 172),
+    rgb(59, 130, 246),
+    rgb(147, 51, 234)
+  );
 }
 
 @keyframes loop {
@@ -144,4 +152,20 @@ body {
 
 .animate-infinite-scroll {
   animation: 8s linear 0s infinite normal none running inf_scroll;
+}
+
+md-quote {
+  color: #0f766e;
+  font-style: italic;
+}
+md-bracket {
+  background: #fef3c7;
+  color: #1f2937;
+  border-radius: 4px;
+  padding: 0 0.2em;
+}
+blockquote {
+  border-left: 4px solid #cbd5e1;
+  margin-left: 0;
+  padding-left: 1rem;
 }

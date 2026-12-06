@@ -15,7 +15,7 @@ export const PrimaryInAlert = meta.story({
   render() {
     return (
       <Alert>
-        Alert text
+        <p className={'text-rose-500'}>Alert text</p>
         <MarkdownArticle source={PortfolioMd} />
       </Alert>
     );
