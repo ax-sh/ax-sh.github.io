@@ -23,7 +23,7 @@ export default [
       ignores: [
         '**/fixtures',
         '**/public',
-
+        'storybook-static',
         'vitest.config.ts',
         // ...globs
       ],
