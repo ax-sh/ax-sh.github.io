@@ -3,6 +3,7 @@ import { defineMain } from '@storybook/react-vite/node';
 import tailwindcss from '@tailwindcss/vite';
 import appRootPath from 'app-root-path';
 import { msw } from 'msw/vite';
+import checker from 'vite-plugin-checker';
 
 export default defineMain({
   staticDirs: [
@@ -34,7 +35,17 @@ export default defineMain({
       ...config,
       // Serves the Service Worker the preview's runtime registers. Appended,
       // never assigned: replacing `plugins` would drop UnoCSS too.
-      plugins: [...(config.plugins ?? []), tailwindcss(), msw()],
+      plugins: [
+        ...(config.plugins ?? []),
+        tailwindcss(),
+        msw(),
+        checker({
+          typescript: true,
+          eslint: {
+            lintCommand: 'eslint "./src/**/*.{ts,tsx}"',
+          },
+        }),
+      ],
     };
     // const { mergeConfig } = await import('vite');
     //

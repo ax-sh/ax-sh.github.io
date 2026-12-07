@@ -1,5 +1,6 @@
 import antfu from '@antfu/eslint-config';
 import prettierConflicts from 'eslint-config-prettier';
+import oxlint from 'eslint-plugin-oxlint';
 import storybook from 'eslint-plugin-storybook';
 
 export default [
@@ -12,6 +13,7 @@ export default [
       prettier: true,
       gitignore: true,
       test: true,
+      formatter: false,
       // unocss: true,
 
       /**
@@ -48,6 +50,8 @@ export default [
     },
     prettierConflicts,
   )),
+  // oxlint.configs['flat/recommended'] // oxlint should be the last one
   // Extend with Storybook's recommended rules
   ...storybook.configs['flat/recommended'],
+  ...oxlint.configs['flat/recommended'], // oxlint should be the last one
 ];

@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import { msw } from 'msw/vite';
+import checker from 'vite-plugin-checker';
 import Pages from 'vite-plugin-pages';
 
 const BASE_ROUTE = '/';
@@ -16,12 +17,12 @@ export default defineConfig({
   vite: {
     // test: { globals: true },
     plugins: [
-      // checker({
-      //   typescript: true,
-      //   eslint: {
-      //     lintCommand: 'eslint "./src/**/*.{ts,tsx}"',
-      //   },
-      // }),
+      checker({
+        typescript: true,
+        eslint: {
+          lintCommand: 'eslint "./src/**/*.{ts,tsx}"',
+        },
+      }),
       Pages({
         dirs: [
           {

@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react';
 import preview from '../../../.storybook/preview.tsx';
-import { MarkdownArticle } from '../markdown-article.tsx';
+import { MarkdownArticle } from '../md/markdown-article.tsx';
 import PortfolioMd from './portfolio.md?raw';
 
 function Alert({ children }: PropsWithChildren) {
@@ -15,7 +15,7 @@ export const PrimaryInAlert = meta.story({
   render() {
     return (
       <Alert>
-        <p className={'text-rose-500'}>Alert text</p>
+        <p className="text-rose-500">Alert text</p>
         <MarkdownArticle source={PortfolioMd} />
       </Alert>
     );

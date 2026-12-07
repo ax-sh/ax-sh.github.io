@@ -1,6 +1,6 @@
 import type { MarkdownComponents } from '@tanstack/markdown/react';
 import { Markdown } from '@tanstack/markdown/react';
-import { quotesAndBrackets } from './portfolio/quotes-and-brackets.ts';
+import { quotesAndBrackets } from './quotes-and-brackets.ts';
 
 const components = {
   h1(i) {

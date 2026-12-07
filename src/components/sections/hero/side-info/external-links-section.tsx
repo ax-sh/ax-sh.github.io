@@ -11,7 +11,7 @@ import GithubIcon from '../../../../assets/icons/GithubIcon.tsx';
 import LinkedinIcon from '../../../../assets/icons/LinkedinIcon.tsx';
 import TwitterIcon from '../../../../assets/icons/TwitterIcon.tsx';
 import { data } from '../../../../consts.ts';
-import { DevIconWithToolTipChild } from '../../../dev-icon.tsx';
+import { DevIconWithToolTipChild } from '../../../ui/dev-icon.tsx';
 //
 // // temp hotfix for warning on console because of
 //

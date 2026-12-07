@@ -22,7 +22,7 @@ import { AstroIcon, DrizzleOrm, Prisma, ShadcnUi } from '@dev.icons/react/mono';
 
 import clsx from 'clsx';
 import React from 'react';
-import { CssTooltip, DevIconWithToolTipChild } from '../dev-icon.tsx';
+import { CssTooltip, DevIconWithToolTipChild } from '../ui/dev-icon.tsx';
 
 export function StacksSection({
   children,

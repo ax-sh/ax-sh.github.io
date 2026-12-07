@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react';
-import { RobustMarqueeContainer } from '../../../robust-marquee-container.tsx';
+import { RobustMarqueeContainer } from '../../../ui/robust-marquee-container.tsx';
 
 function InfiniteStacksLoopMarquee({ children }: PropsWithChildren) {
   return (
