@@ -8,10 +8,11 @@ function Alert({ children }: PropsWithChildren) {
 }
 
 const meta = preview.meta({
+  title: 'Portfolio',
   // component: MarkdownArticle,
 });
 
-export const PrimaryInAlert = meta.story({
+export const Default = meta.story({
   render() {
     return (
       <Alert>

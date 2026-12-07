@@ -2,6 +2,7 @@ import antfu from '@antfu/eslint-config';
 import prettierConflicts from 'eslint-config-prettier';
 import oxlint from 'eslint-plugin-oxlint';
 import storybook from 'eslint-plugin-storybook';
+import 'eslint-plugin-only-warn';
 
 export default [
   ...(await antfu(

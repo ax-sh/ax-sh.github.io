@@ -23,7 +23,7 @@ export default definePreview({
 
   beforeEach({ msw, parameters }) {
     const { role, fail, wait } = parameters.api;
-    console.debug(role, fail, wait);
+    console.debug('Root beforeEach', role, fail, wait);
     // msw.use(...handlers);
     msw.use(
       http.get('/api/user', async () => {

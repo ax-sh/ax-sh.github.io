@@ -2,8 +2,8 @@
 
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { expect, it } from 'vitest';
-import Card from './Card.astro';
 import { z } from 'zod';
+import Card from './Card.astro';
 // import Card from '../src/components/Card.astro';
 
 it('card with slots', async () => {
