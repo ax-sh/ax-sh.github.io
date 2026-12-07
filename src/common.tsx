@@ -13,7 +13,8 @@ export const PROJECTS: ProjectProps[] = [
   },
   {
     name: 'Xenovrs',
-    link: 'https://statuesque-semolina-a1b399.netlify.app/',
+    link: 'https://ax-sh.github.io/xenovrs-demo/',
+    // link: 'https://statuesque-semolina-a1b399.netlify.app/',
     image: 'projects/xenovrs.png',
   },
   {
