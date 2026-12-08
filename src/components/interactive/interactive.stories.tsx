@@ -34,7 +34,7 @@ export const Default = meta.story({
           intensity={Math.PI}
         />
         <NestedRings
-          bounds={[size, size, size]}
+          bounds={[size, 0, size]}
           count={5}
           thickness={0.04}
           color="cyan"
